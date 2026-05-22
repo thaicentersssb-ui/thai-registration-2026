@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงทะเบียนรักษ์ภาษาไทย ปี ๒๕๖๙</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; background-color: #fcfaf7; }
+        .academic-gradient { background: linear-gradient(135deg, #9B111E 0%, #7A0D18 100%); }
+        
+        .input-error {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+        
+        input, select { transition: all 0.2s; }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid #fff;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acaRed: '#9B111E',
+                        acaGold: '#D4AF37',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-20">
+
+    <header class="academic-gradient text-white shadow-xl border-b-4 border-acaGold sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center">
+            <h1 class="text-xl md:text-3xl font-bold">ระบบลงสมัครแข่งขัน โครงการรักษ์ภาษาไทย ปี ๒๕๖๙</h1>
+            <p class="text-acaGold text-sm mt-1 tracking-widest uppercase">ศูนย์พัฒนาวิชาการกลุ่มสาระการเรียนรู้ภาษาไทย จังหวัดสระบุรี</p>
+        </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 text-center">
+        <p class="text-acaRed text-sm mt-1 font-bold uppercase tracking-wide">กรุณากรอกข้อมูลและตรวจสอบความถูกต้องโดยละเอียด เพื่อประโยชน์ของท่าน</p>
+    </div>
+
+    <main class="max-w-4xl mx-auto px-4 mt-2">
+        <form id="mainForm" novalidate>
+            
+            <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 mb-8">
+                <div class="flex items-center gap-3 mb-6 border-b pb-4">
+                    <h2 class="text-lg font-bold text-acaRed">ข้อมูลสถานศึกษาและผู้ประสานงาน</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="md:col-span-2">
+                        <label class="block text-m font-bold text-gray-700 mb-2">ชื่อโรงเรียน <span class="text-red-500">*</span></label>
+                        <select id="schoolName" required class="w-full p-3 border border-gray-300 rounded-xl outline-none appearance-none bg-gray-50">
+                            <option value="">-- เลือกโรงเรียน --</option>
+                            <option>โรงเรียนสระบุรีวิทยาคม</option>
+                            <option>โรงเรียนสวนกุหลาบวิทยาลัย สระบุรี</option>
+                            <option>โรงเรียนสุธีวิทยา</option>
+                            <option>โรงเรียนพระพุทธบาท "พลานุกูลวิทยา"</option>
+                            <option>โรงเรียนหนองโดนวิทยา</option>
+                            <option>โรงเรียนเสาไห้ "วิมลวิทยานุกูล"</option>
+                            <option>โรงเรียนเทพศิรินทร์พุแค สระบุรี</option>
+                            <option>โรงเรียนบ้านหมอ "พัฒนานุกูล"</option>
+                            <option>โรงเรียนเตรียมอุดมศึกษาน้อมเกล้า สระบุรี</option>
+                            <option>โรงเรียนดอนพุดวิทยา</option>
+                            <option>โรงเรียนแก่งคอย</option>
+                            <option>โรงเรียนมวกเหล็กวิทยา</option>
+                            <option>โรงเรียนวังม่วงวิทยาคม</option>
+                            <option>โรงเรียนซับน้อยเหนือวิทยาคม</option>
+                            <option>โรงเรียนบ้านท่ามะปรางวิทยา</option>
+                            <option>โรงเรียนสองคอนวิทยาคม</option>
+                            <option>โรงเรียนหนองแค "สรกิจพิทยา"</option>
+                            <option>โรงเรียนประเทียบวิทยาทาน</option>
+                            <option>โรงเรียนหนองแซงวิทยา</option>
+                            <option>โรงเรียนเตรียมอุดมศึกษาพัฒนาการ สระบุรี</option>
+                            <option>โรงเรียนหินกองวิทยาคม</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-m font-bold text-gray-700 mb-2">ผู้ประสานงาน <span class="text-red-500">*</span></label>
+                        <div class="flex gap-2">
+                            <select id="coordTitle" required class="w-24 p-3 border border-gray-300 rounded-xl outline-none">
+                                <option value="">คำนำหน้า</option>
+                                <option>นาย</option><option>นาง</option><option>นางสาว</option>
+                            </select>
+                            <input type="text" id="coordName" required placeholder="ชื่อ-นามสกุล" class="flex-1 p-3 border border-gray-300 rounded-xl outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-m font-bold text-gray-700 mb-2">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                        <input type="tel" id="coordPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="0XXXXXXXXX" class="w-full p-3 border border-gray-300 rounded-xl outline-none phone-mask">
+                    </div>
+                </div>
+            </section>
+
+            <div id="activityContainer" class="space-y-6"></div>
+
+            <div class="mt-6">
+                <button type="button" onclick="addNewActivity()" class="w-full py-4 border-2 border-dashed border-acaGold text-acaGold font-bold rounded-2xl hover:bg-acaGold/5 transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    เพิ่มรายการแข่งขันถัดไป
+                </button>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-gray-200">
+                <button type="submit" class="w-full bg-acaRed hover:bg-red-800 text-white font-bold py-5 rounded-2xl shadow-xl transition-transform active:scale-[0.99] text-lg">
+                    ตรวจสอบและบันทึกข้อมูล
+                </button>
+                <p class="text-center text-gray-400 text-xs mt-4">** กรุณาตรวจสอบข้อมูลนักเรียนและครูให้ครบถ้วนก่อนส่งข้อมูล **</p>
+            </div>
+        </form>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl relative z-10 flex flex-col max-h-[90vh]">
+            <div class="bg-acaRed p-6 text-center text-white rounded-t-3xl">
+                <h3 class="text-xl font-bold">ตรวจสอบความถูกต้อง</h3>
+            </div>
+            <div id="modalContent" class="p-6 overflow-y-auto space-y-4"></div>
+            <div class="p-6 border-t bg-gray-50 flex gap-3">
+                <button onclick="document.getElementById('modal').classList.add('hidden')" id="cancelBtn" class="flex-1 py-3 bg-white border border-gray-300 rounded-xl font-bold text-gray-500">ย้อนกลับไปแก้ไข</button>
+                <button onclick="submitDataToSheet()" id="confirmBtn" class="flex-1 py-3 bg-acaRed text-white rounded-xl font-bold hover:bg-red-800">
+                    ยืนยันข้อมูลเรียบร้อย
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // URL ของแอปเว็บที่คุณระบุมา
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNoNUMp9CwM0Y2VrvzsEIgtD_UE5YAHdpNxE-Tl_PC8-5IA_gMIDeoQi4MSolOpZ3UvA/exec";
+
+        // ฟังก์ชันรันลำดับรายการ 1, 2, 3...
+        function reorderLabels() {
+            const cards = document.querySelectorAll('.activity-card');
+            cards.forEach((card, index) => {
+                card.querySelector('.list-num').textContent = `รายการที่ ${index + 1}`;
+            });
+        }
+
+        function removeActivity(btn) {
+            const cards = document.querySelectorAll('.activity-card');
+            if(cards.length > 1) {
+                btn.closest('.activity-card').remove();
+                reorderLabels();
+            } else {
+                alert('ต้องมีรายการแข่งขันอย่างน้อย 1 รายการ');
+            }
+        }
+
+        function addNewActivity() {
+            const container = document.getElementById('activityContainer');
+            const html = `
+                <div class="activity-card bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden animate-in fade-in duration-300">
+                    <div class="bg-gray-50 px-6 py-3 border-b flex justify-between items-center">
+                        <span class="list-num font-bold text-acaRed">รายการที่ --</span>
+                        <button type="button" onclick="removeActivity(this)" class="text-gray-400 hover:text-red-500 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-500 mb-1 uppercase">รายการแข่งขัน <span class="text-red-500">*</span></label>
+                                <select required class="w-full p-3 border border-gray-300 rounded-xl outline-none bg-white">
+                                    <option value="">-- เลือกรายการ --</option>
+                                    <option>๑. การคัดลายมือ</option>
+                                    <option>๒. การเขียนเรียงความ</option>
+                                    <option>๓. การแต่งคำประพันธ์</option>
+                                    <option>๔. การอ่านทำนองเสนาะ</option>
+                                    <option>๕. การตอบคำถามวรรณคดีไทย</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-500 mb-1 uppercase">ช่วงชั้น <span class="text-red-500">*</span></label>
+                                <select required class="w-full p-3 border border-gray-300 rounded-xl outline-none bg-white">
+                                    <option value="">-- เลือกช่วงชั้น --</option>
+                                    <option>มัธยมศึกษาตอนต้น</option>
+                                    <option>มัธยมศึกษาตอนปลาย</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-dashed">
+                            <div class="space-y-3">
+                                <h4 class="text-m font-bold text-blue-600 flex items-center gap-2">ข้อมูลนักเรียน</h4>
+                                <div class="flex gap-2">
+                                    <select required class="w-24 p-2.5 border border-gray-300 rounded-lg outline-none">
+                                        <option value="">คำนำหน้า</option>
+                                        <option>เด็กชาย</option><option>เด็กหญิง</option><option>นาย</option><option>นางสาว</option>
+                                    </select>
+                                    <input type="text" required placeholder="ชื่อ-นามสกุลนักเรียน" class="flex-1 p-2.5 border border-gray-300 rounded-lg outline-none">
+                                </div>
+                                <select required class="w-full p-2.5 border border-gray-300 rounded-lg outline-none">
+                                    <option value="">-- ระดับชั้น --</option>
+                                    <option>มัธยมศึกษาปีที่ 1</option><option>มัธยมศึกษาปีที่ 2</option><option>มัธยมศึกษาปีที่ 3</option>
+                                    <option>มัธยมศึกษาปีที่ 4</option><option>มัธยมศึกษาปีที่ 5</option><option>มัธยมศึกษาปีที่ 6</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="text-m font-bold text-acaGold flex items-center gap-2">ครูผู้ฝึกซ้อม</h4>
+                                <div class="flex gap-2">
+                                    <select required class="w-24 p-2.5 border border-gray-300 rounded-lg outline-none">
+                                        <option value="">คำนำหน้า</option>
+                                        <option>นาย</option><option>นาง</option><option>นางสาว</option>
+                                    </select>
+                                    <input type="text" required placeholder="ชื่อ-นามสกุลครู" class="flex-1 p-2.5 border border-gray-300 rounded-lg outline-none">
+                                </div>
+                                <input type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="เบอร์โทรศัพท์ครู" class="w-full p-2.5 border border-gray-300 rounded-lg outline-none phone-mask">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', html);
+            reorderLabels();
+            initPhoneMask();
+        }
+
+        window.onload = addNewActivity;
+
+        function initPhoneMask() {
+            document.querySelectorAll('.phone-mask').forEach(input => {
+                input.oninput = function() { this.value = this.value.replace(/[^0-9]/g, ''); };
+            });
+        }
+
+        // ตัวแปรเก็บข้อมูลชั่วคราวก่อนส่งจริง
+        let payload = {};
+
+        document.getElementById('mainForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const allRequired = this.querySelectorAll('[required]');
+            let firstInvalid = null;
+            let isValid = true;
+
+            allRequired.forEach(el => {
+                if (!el.value.trim()) {
+                    el.classList.add('input-error');
+                    isValid = false;
+                    if (!firstInvalid) firstInvalid = el;
+                    el.oninput = function() { if (this.value.trim()) this.classList.remove('input-error'); };
+                } else {
+                    el.classList.remove('input-error');
+                }
+            });
+
+            if (!isValid) {
+                alert('กรุณากรอกข้อมูลให้ครบทุกช่องก่อนส่งใบสมัคร');
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid.focus();
+                return;
+            }
+
+            // รวบรวมข้อมูลลง Payload
+            payload = {
+                schoolName: document.getElementById('schoolName').value,
+                coordName: document.getElementById('coordTitle').value + document.getElementById('coordName').value,
+                coordPhone: document.getElementById('coordPhone').value,
+                activities: []
+            };
+
+            let summaryHTML = `
+                <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-acaRed">
+                    <p class="font-bold text-acaRed">${payload.schoolName}</p>
+                    <p class="text-sm">ผู้ประสานงาน: ${payload.coordName} (โทร: ${payload.coordPhone})</p>
+                </div>
+                <div class="space-y-4 mt-4 text-sm">
+            `;
+
+            document.querySelectorAll('.activity-card').forEach((card, i) => {
+                const inputs = card.querySelectorAll('input, select');
+                const activity = {
+                    type: inputs[0].value,
+                    level: inputs[1].value,
+                    student: inputs[2].value + inputs[3].value,
+                    grade: inputs[4].value,
+                    trainer: inputs[5].value + inputs[6].value,
+                    trainerPhone: inputs[7].value
+                };
+                payload.activities.push(activity);
+
+                summaryHTML += `
+                    <div class="border p-3 rounded-xl bg-white shadow-sm">
+                        <p class="font-bold text-gray-800">รายการที่ ${i+1}: ${activity.type}</p>
+                        <p class="text-gray-500">นักเรียน: ${activity.student} (${activity.grade})</p>
+                        <p class="text-gray-500">ครูฝึก: ${activity.trainer} (โทร: ${activity.trainerPhone})</p>
+                    </div>
+                `;
+            });
+
+            summaryHTML += `</div>`;
+            document.getElementById('modalContent').innerHTML = summaryHTML;
+            document.getElementById('modal').classList.remove('hidden');
+        };
+
+        // ฟังก์ชันส่งข้อมูลไปยัง Google Sheets
+        async function submitDataToSheet() {
+            const confirmBtn = document.getElementById('confirmBtn');
+            const cancelBtn = document.getElementById('cancelBtn');
+            
+            // เปลี่ยนสถานะปุ่ม
+            confirmBtn.disabled = true;
+            cancelBtn.classList.add('hidden');
+            confirmBtn.innerHTML = `<span class="spinner"></span> กำลังบันทึกข้อมูล...`;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // สำคัญสำหรับ Google Apps Script
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                // เนื่องจาก Google Apps Script มีข้อจำกัดเรื่อง CORS ถ้าใช้ no-cors เราอาจจะเช็คสถานะ response.ok ไม่ได้
+                // แต่ปกติถ้าไม่มี error ในขั้นตอน fetch ข้อมูลจะเข้า Sheets เรียบร้อย
+                alert('ยินดีด้วย! บันทึกข้อมูลการลงทะเบียนสำเร็จ');
+                window.location.reload();
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง');
+                confirmBtn.disabled = false;
+                cancelBtn.classList.remove('hidden');
+                confirmBtn.textContent = "ยืนยันข้อมูลเรียบร้อย";
+            }
+        }
+    </script>
+</body>
+</html>
